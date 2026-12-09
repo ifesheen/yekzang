@@ -204,18 +204,6 @@ h3{font-size:15px;font-weight:900;margin:20px 0 8px}
 .plate span+span{border-left:1.5px solid #22252e}
 .plate .num{display:flex;gap:5px}
 .round{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--green-d)}
-/* shop page, second courier, courier receipt */
-.cover{height:96px;flex:none;background:linear-gradient(160deg,#fb86c9,#f0439f);color:#fff;display:flex;align-items:center;justify-content:center}
-.shopcard{margin-top:-30px;position:relative;text-align:center}
-.nearby{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;font-size:12px;text-align:center}
-.nearby button{display:flex;flex-direction:column;align-items:center;gap:4px}
-.warnbox{background:#fff4e9;border:1px solid #f3c08d;border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:13px}
-.warnbox b{display:block;color:#93450a;font-size:14px}
-.warnbox .btn{margin-top:8px;min-height:42px;border-color:#c46a1f;color:#93450a}
-.free{color:var(--green-d);font-weight:700}
-.sum s{color:var(--mute);margin-inline-end:6px}
-.qty button:disabled{border-color:#c9ced6;color:#a7adb8;cursor:not-allowed}
-.pay{font-size:34px;font-weight:900;line-height:1.6;color:var(--green-d)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -231,8 +219,7 @@ h3{font-size:15px;font-weight:900;margin:20px 0 8px}
 <main id="app"></main>
 
 <script>
-const BASE=60000, EXTRA=30000, CAR=45000, MOTO=10, MIN2=400000, GRACE=15;
-const PAY={base:50000,stop:18000,wait:1500,car:40000};
+const BASE=60000, EXTRA=21000, CAR=45000, MOTO=10;
 const toFa=s=>String(s).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const money=n=>n.toLocaleString('fa-IR')+' تومان';
 const clock=m=>toFa(Math.floor(m/60)+':'+String(m%60).padStart(2,'0'));
@@ -276,36 +263,25 @@ const SHOPS=[
  {id:'food',name:'آشپزخانه‌ی دیگچه',kind:'غذای خانگی',ic:'pot',min:4,prep:40,items:[['fes','فسنجان، چهار نفره',890000,4],['salad','سالاد شیرازی',110000,1]]}
 ];
 
-/* too far to share the trip: it can be bought, but a second courier brings it */
-const FAR={id:'far',name:'شیرینی‌سرای کوهسار',kind:'باقلوا و سوهان',ic:'cake',far:true,items:[['baq','باقلوا، نیم کیلو',300000,1]]};
-
-const fresh=()=>({screen:'home',mode:'party',occ:'مهمانی',time:1140,cart:{'cake.cake':1,'fruit.anar':1,'flower.rose':1,'food.fes':1},quick:{'food.fes':1},extra:{},step:0,delay:null,check:{},rate:{},v:0,vlate:false});
+const fresh=()=>({screen:'home',mode:'party',occ:'مهمانی',time:1140,cart:{'cake.cake':1,'fruit.anar':1,'flower.rose':1,'food.fes':1},extra:{},step:0,delay:null,check:{},rate:{},v:0,vlate:false});
 let S=fresh(), view='proto', tick=null;
 const started=Date.now();
 
 function picked(s){
   if(s.mode==='onway') return SHOPS.filter(h=>h.id==='food'||s.extra[h.id]).map(h=>({...h,lines:[[h.items[0][1],1,h.items[0][2],h.items[0][3]]]}));
-  const cart=s.mode==='now'?s.quick:s.cart;
-  return [...SHOPS,FAR].map(h=>({...h,lines:h.items.filter(i=>cart[h.id+'.'+i[0]]).map(i=>[i[1],cart[h.id+'.'+i[0]],i[2],i[3]])})).filter(h=>h.lines.length);
+  return SHOPS.map(h=>({...h,lines:h.items.filter(i=>s.cart[h.id+'.'+i[0]]).map(i=>[i[1],s.cart[h.id+'.'+i[0]],i[2],i[3]])})).filter(h=>h.lines.length);
 }
-const basket=h=>h.lines.reduce((a,l)=>a+l[1]*l[2],0);
 function calc(s){
-  const all=picked(s), near=all.filter(h=>!h.far);
-  const list=near.length?near:all, second=near.length?all.find(h=>h.far)||null:null;
-  const n=list.length, shops=all.length;
-  const goods=all.reduce((a,h)=>a+basket(h),0);
+  const list=picked(s), n=list.length;
+  const goods=list.flatMap(h=>h.lines).reduce((a,l)=>a+l[1]*l[2],0);
   const vol=list.flatMap(h=>h.lines).reduce((a,l)=>a+l[1]*l[3],0);
   const car=vol>MOTO;
-  /* free second shop is for on-the-spot buying only; the second-largest basket decides it */
-  const runner=[...list].sort((a,b)=>basket(b)-basket(a))[1]||null;
-  const free=s.mode!=='party'&&!!runner&&basket(runner)>=MIN2;
-  const fee=n?BASE+EXTRA*(n-1)-(free?EXTRA:0)+(car?CAR:0)+(second?BASE:0):0;
-  return {list,n,shops,second,goods,vol,car,runner,free,fee,separate:BASE*shops,save:BASE*shops-fee,total:goods+fee};
+  const fee=n?BASE+EXTRA*(n-1)+(car?CAR:0):0;
+  return {list,n,goods,vol,car,fee,separate:BASE*n,save:BASE*n-fee,total:goods+fee};
 }
 const pickupAt=(s,i,n)=>s.time-13-(n-1-i)*8;
 const lateShop=list=>list.length<2?null:(list.find(h=>h.id==='flower')||list.find(h=>h.id==='cake')||list[0]);
 const eta=s=>s.mode==='onway'?'حدود '+(s.delay==='wait'?'۵۵':'۴۰')+' دقیقه‌ی دیگر':clock(s.time+(s.delay==='wait'?15:0));
-const latest=s=>s.mode==='onway'?toFa((s.delay==='wait'?55:40)+GRACE)+' دقیقه‌ی دیگر':clock(s.time+(s.delay==='wait'?15:0)+GRACE);
 
 const bar=(title,back)=>`<div class="bar">${back?`<button class="icbtn" data-a="go:${back}" aria-label="برگشت">${icon('back',20)}</button>`:''}<h1>${title}</h1></div>`;
 
@@ -316,22 +292,11 @@ home:s=>`<div class="shead"><span class="logo">اسنپ!</span><div>${icon('card
   <button class="banner" data-a="go:time">${icon('bell',34)}<span class="grow"><small>از چند جا بخر، یک بار در را باز کن</small><b>یک‌زنگ</b></span><em>مهمونی دارم</em></button>
   <div class="grid4">
    <button data-a="go:time"><span class="ic t-bell">${icon('bell',26)}</span><span class="badge">جدید</span>یک‌زنگ</button>
-   <button data-a="store"><span class="ic t-pot">${icon('pot',26)}</span>فود</button>
-   ${[['bag','مارکت','bag'],['plane','سفر','fruit'],['plus','دکتر','plus'],['home','هتل','cake'],['card','فین‌تک','fin'],['bag','شاپ','flower'],['van','اسباب‌کشی','green'],['star','سرگرمی','ent'],['ticket','بلیت','fin'],['user','ثبت‌نام راننده','green']].map(x=>`<div><span class="ic t-${x[2]}">${icon(x[0],26)}</span>${x[1]}</div>`).join('')}
+   ${[['pot','فود','pot'],['bag','مارکت','bag'],['plane','سفر','fruit'],['plus','دکتر','plus'],['home','هتل','cake'],['card','فین‌تک','fin'],['bag','شاپ','flower'],['van','اسباب‌کشی','green'],['star','سرگرمی','ent'],['ticket','بلیت','fin'],['user','ثبت‌نام راننده','green']].map(x=>`<div><span class="ic t-${x[2]}">${icon(x[0],26)}</span>${x[1]}</div>`).join('')}
   </div>
   <button class="banner tall" data-a="onway"><span class="grow"><small>غذا سفارش دادی؟</small><b>سرِ راهِ پیک، چیز دیگری هم بیاور</b></span><em>امتحان کن</em></button>
  </div>
  <div class="grid4 rides">${[['car','اسنپ!'],['moto','موتور'],['box','باکس'],['van','وانت']].map(x=>`<div><span class="ic">${icon(x[0],24)}</span>${x[1]}</div>`).join('')}</div>`,
-
-store:s=>{const h=SHOPS.find(x=>x.id==='food'),c=calc({...s,mode:'now'});return `${bar('فود','home')}
- <div class="cover">${icon('pot',44)}</div>
- <div class="body">
-  <div class="panel shopcard"><b style="font-size:17px">${h.name}</b><div class="mute">غذای خانگی، امتیاز ۴٫۶، حدود ۴۵ دقیقه</div></div>
-  ${h.items.map(i=>{const k=h.id+'.'+i[0],q=s.quick[k]||0;return `<div class="item"><div class="grow">${i[1]}<div class="mute">${money(i[2])}</div></div><div class="qty">${q?`<button data-a="sub:${k}" aria-label="کم کردن ${i[1]}">−</button><span>${toFa(q)}</span>`:''}<button data-a="add:${k}" aria-label="افزودن ${i[1]}">+</button></div></div>`}).join('')}
-  <div class="panel" style="margin-top:18px"><b>از یک جای دیگر هم؟</b><div class="mute">با همین پیک. فروشگاه دوم با خرید بالای ${money(MIN2)} ارسال ندارد.</div>
-   <div class="nearby">${['cake','mart','fruit'].map(id=>{const x=SHOPS.find(y=>y.id===id);return `<button data-a="go:shops">${tile(x.ic)}${x.name}</button>`}).join('')}</div></div>
- </div>
- <div class="dock"><button class="btn" data-a="go:cart" ${c.n?'':'disabled'}>${c.n?'دیدن سبد، '+money(c.goods):'سبد خالی است'}</button><button class="btn ghost" data-a="go:shops">+ از یک جای دیگر هم</button></div>`},
 
 time:s=>`${bar('کی در خانه باشی؟','home')}
  <div class="body">
@@ -344,50 +309,39 @@ time:s=>`${bar('کی در خانه باشی؟','home')}
  </div>
  <div class="dock"><button class="btn" data-a="go:shops">انتخاب خریدها</button></div>`,
 
-shops:s=>{const c=calc(s),now=s.mode==='now',cart=now?s.quick:s.cart,full=now&&c.n>=3;
- const order=now?[SHOPS[5],...SHOPS.slice(0,5)]:SHOPS;
- const shop=h=>{const mine=h.items.some(i=>cart[h.id+'.'+i[0]]),locked=full&&!mine&&!h.far;
-  return `<section class="panel"><div class="row">${tile(h.ic)}<div class="grow"><b>${h.name}</b><div class="mute">${h.far?'۱۸ دقیقه دور از بقیه':h.kind+'، '+toFa(h.min)+' دقیقه تا فروشگاه بعد'}</div></div>${h.far?'<span class="tag warn">پیک دوم</span>':''}</div>
-   ${h.items.map(i=>{const k=h.id+'.'+i[0],q=cart[k]||0;return `<div class="item"><div class="grow">${i[1]}<div class="mute">${money(i[2])}</div></div><div class="qty">${q?`<button data-a="sub:${k}" aria-label="کم کردن ${i[1]}">−</button><span>${toFa(q)}</span>`:''}<button data-a="add:${k}" aria-label="افزودن ${i[1]}" ${locked?'disabled':''}>+</button></div></div>`}).join('')}
-  </section>`};
- return `${bar(now?'از یک جای دیگر هم':'از کجا بخریم؟',now?'store':'time')}
+shops:s=>{const c=calc(s);return `${bar('از کجا بخریم؟','time')}
  <div class="body">
-  <p class="mute" style="margin-bottom:8px">${now?'نزدیک دیگچه و با همین پیک، تا سه فروشگاه.':'این فروشگاه‌ها نزدیک هم‌اند و با یک تحویل می‌رسند.'}</p>
-  ${full?'<div class="note" style="margin:0 0 10px">سه فروشگاه پر شد. برای بیشتر، «مهمونی دارم» را بزن و ساعت تحویل انتخاب کن.</div>':''}
-  ${[...order,FAR].map(shop).join('')}
+  <p class="mute">این فروشگاه‌ها نزدیک هم‌اند و با یک تحویل می‌رسند.</p>
+  ${SHOPS.map(h=>`<section class="panel"><div class="row">${tile(h.ic)}<div class="grow"><b>${h.name}</b><div class="mute">${h.kind}، ${toFa(h.min)} دقیقه تا فروشگاه بعد</div></div></div>
+   ${h.items.map(i=>{const k=h.id+'.'+i[0],q=s.cart[k]||0;return `<div class="item"><div class="grow">${i[1]}<div class="mute">${money(i[2])}</div></div><div class="qty">${q?`<button data-a="sub:${k}" aria-label="کم کردن ${i[1]}">−</button><span>${toFa(q)}</span>`:''}<button data-a="add:${k}" aria-label="افزودن ${i[1]}">+</button></div></div>`}).join('')}
+  </section>`).join('')}
+  <section class="panel" style="opacity:.75"><div class="row">${tile('cake')}<div class="grow"><b>شیرینی‌سرای کوهسار</b><div class="mute">۱۸ دقیقه دور از بقیه</div></div><span class="tag warn">جدا می‌رسد</span></div></section>
  </div>
  <div class="dock">
-  <div class="sum"><span>${c.second?'دو پیک لازم است':c.car?'با خودرو می‌آید':'در جعبه‌ی موتور جا می‌شود'}</span><span class="mute">${toFa(c.shops)} فروشگاه</span></div>
+  <div class="sum"><span>${c.car?'با خودرو می‌آید':'در جعبه‌ی موتور جا می‌شود'}</span><span class="mute">${toFa(c.n)} فروشگاه</span></div>
   <div class="meter ${c.car?'over':''}" role="meter" aria-label="حجم خرید" aria-valuemin="0" aria-valuemax="${MOTO}" aria-valuenow="${Math.min(c.vol,MOTO)}"><i style="width:${Math.min(100,c.vol/MOTO*100)}%"></i></div>
   <button class="btn" data-a="go:cart" ${c.n?'':'disabled'}>${c.n?'دیدن سبد، '+money(c.goods):'سبد خالی است'}</button>
  </div>`},
 
-cart:s=>{const c=calc(s),now=s.mode==='now',rings=c.second?2:1;return `${bar('سبد یک‌زنگ','shops')}
+cart:s=>{const c=calc(s);return `${bar('سبد یک‌زنگ','shops')}
  <div class="body">
-  ${c.second?`<div class="warnbox" role="alert"><b>این سفارش دو بار زنگ می‌زند</b>${c.second.name} از بقیه دور است و پیک دوم آن را حدود ${clock(s.time+25)} می‌آورد، با ${money(BASE)} ارسال جدا.<button class="btn ghost" data-a="drop">حذفش کن، یک زنگ بماند</button></div>`:''}
-  ${c.shops>1?`<div class="versus"><div>جدا<b>${toFa(c.shops)} زنگ</b>${money(c.separate)} ارسال</div><div>یک‌زنگ<b>${toFa(rings)} زنگ</b>${money(c.fee)} ارسال</div></div>
-  <p class="mute">${c.save>0?money(c.save)+' کمتر برای ارسال می‌دهی.':'ارزان‌تر از ارسال جدا نیست. فقط زنگ کمتری می‌خورد.'}</p>`:`<div class="note">یک فروشگاه دیگر اضافه کن تا «یک‌زنگ» به کارت بیاید.</div>`}
+  ${c.n>1?`<div class="versus"><div>جدا<b>${toFa(c.n)} زنگ</b>${money(c.separate)} ارسال</div><div>یک‌زنگ<b>۱ زنگ</b>${money(c.fee)} ارسال</div></div>
+  <p class="mute">${c.save>0?money(c.save)+' کمتر برای ارسال می‌دهی.':'چون خودرو لازم است، ارزان‌تر از ارسال جدا نیست. فقط یک بار زنگ می‌خورد.'}</p>`:`<div class="note">یک فروشگاه دیگر اضافه کن تا «یک‌زنگ» به کارت بیاید.</div>`}
   <h3>ترتیب برداشت</h3>
   <ol class="thread">
    ${c.list.map((h,i)=>`<li><span class="bead">${icon(h.ic,17)}</span><div class="grow"><b>${h.name}</b><div class="mute">${h.lines.map(l=>l[0]+(l[1]>1?' × '+toFa(l[1]):'')).join('، ')}</div></div><span class="tag">${clock(pickupAt(s,i,c.n))}</span></li>`).join('')}
-   <li><span class="bead">${icon('bell',17)}</span><div class="grow"><b>در خانه‌ی تو</b><div class="mute">حداکثر تا ${clock(s.time+GRACE)}</div></div><span class="tag ok">${clock(s.time)}</span></li>
+   <li><span class="bead">${icon('bell',17)}</span><div class="grow"><b>در خانه‌ی تو</b><div class="mute">${s.occ}</div></div><span class="tag ok">${clock(s.time)}</span></li>
   </ol>
-  <button class="btn ghost" data-a="go:shops" style="margin-bottom:12px">+ از یک جای دیگر هم</button>
   <div class="panel">
    <div class="sum"><span>خریدها</span><span>${money(c.goods)}</span></div>
    <div class="sum"><span>ارسال</span><span>${money(BASE)}</span></div>
-   ${c.n>1?`<div class="sum"><span>فروشگاه دوم</span><span>${c.free?`<s>${money(EXTRA)}</s><span class="free">رایگان</span>`:money(EXTRA)}</span></div>`:''}
-   ${c.n>2?`<div class="sum"><span>${toFa(c.n-2)} توقف بیشتر</span><span>${money(EXTRA*(c.n-2))}</span></div>`:''}
+   ${c.n>1?`<div class="sum"><span>${toFa(c.n-1)} توقف بیشتر</span><span>${money(EXTRA*(c.n-1))}</span></div>`:''}
    ${c.car?`<div class="sum"><span>خودرو به جای موتور</span><span>${money(CAR)}</span></div>`:''}
-   ${c.second?`<div class="sum"><span>پیک دوم</span><span>${money(BASE)}</span></div>`:''}
    <div class="sum total"><span>جمع</span><span>${money(c.total)}</span></div>
   </div>
-  ${s.mode!=='party'&&c.runner&&!c.free?`<div class="note" style="margin:0 0 10px">${money(MIN2-basket(c.runner))} دیگر از ${c.runner.name} بخری، ارسال فروشگاه دوم رایگان می‌شود.</div>`:''}
-  <p class="mute">اگر بعد از «حداکثر تا» برسد، هزینه‌ی ارسال برمی‌گردد. اگر فروشگاهی سفارش را رد کند، پولش برمی‌گردد و ارسال گران‌تر نمی‌شود.</p>
+  <p class="mute">اگر فروشگاهی سفارش را رد کند، پولش برمی‌گردد و هزینه‌ی ارسال بیشتر نمی‌شود.</p>
  </div>
- <div class="dock"><button class="btn" data-a="order" ${c.n?'':'disabled'}>${c.second?'ثبت سفارش با دو پیک':now?'ثبت سفارش، تحویل حدود '+clock(s.time):'ثبت سفارش برای '+clock(s.time)}</button></div>`},
-
-two:s=>V.cart(s),
+ <div class="dock"><button class="btn" data-a="order">ثبت سفارش برای ${clock(s.time)}</button></div>`},
 
 onway:s=>{const added=Object.keys(s.extra).filter(k=>s.extra[k]).length;return `${bar('سرِ راهِ پیک تو','home')}
  <div class="body">
@@ -402,7 +356,7 @@ onway:s=>{const added=Object.keys(s.extra).filter(k=>s.extra[k]).length;return `
     <circle cx="40" cy="45" r="12" fill="#2b2f3c"/><text x="40" y="74">خانه</text>
    </g>
   </svg>
-  ${['mart','cake'].map(id=>{const h=SHOPS.find(x=>x.id===id),i=h.items[0],on=!!s.extra[id],cost=calc({...s,extra:{...s.extra,[id]:true}}).fee-calc({...s,extra:{...s.extra,[id]:false}}).fee;return `<section class="panel" style="margin:10px 0 0"><div class="row">${tile(h.ic)}<div class="grow"><b>${h.name}</b><div class="mute">${i[1]}، ${money(i[2])}</div></div></div><button class="chip pick" data-a="extra:${id}" aria-pressed="${on}">${on?'اضافه شد':cost?'اضافه کن، ارسال +'+money(cost):'اضافه کن، ارسال رایگان'}</button></section>`}).join('')}
+  ${['mart','cake'].map(id=>{const h=SHOPS.find(x=>x.id===id),i=h.items[0],on=!!s.extra[id];return `<section class="panel" style="margin:10px 0 0"><div class="row">${tile(h.ic)}<div class="grow"><b>${h.name}</b><div class="mute">${i[1]}، ${money(i[2])}</div></div></div><button class="chip pick" data-a="extra:${id}" aria-pressed="${on}">${on?'اضافه شد':'اضافه کن، ارسال +'+money(EXTRA)}</button></section>`}).join('')}
   <div class="note">فقط جاهایی را نشان می‌دهیم که سر مسیر پیک‌اند و غذایت دیرتر نمی‌رسد.</div>
  </div>
  <div class="dock"><button class="btn" data-a="order">${added?'بفرست با همین پیک':'فقط غذا را بفرست'}</button></div>`},
@@ -420,8 +374,6 @@ track:s=>{const c=calc(s),late=lateShop(c.list),at=s.step,split=s.delay==='split
  </svg>
  <div class="driver">
   <div class="row"><span class="mute grow">${msg}</span><b style="font-size:${s.mode==='onway'?'15px':'22px'}">${eta(s)}</b></div>
-  <div class="note" style="margin-top:6px">حداکثر تا <b>${latest(s)}</b>. دیرتر برسد، هزینه‌ی ارسال برمی‌گردد.</div>
-  ${c.second?`<div class="warnbox" style="margin:8px 0 0"><b>پیک دوم</b>${c.second.name}، حدود ${clock(s.time+25)}</div>`:''}
   <div class="row" style="margin:12px 0"><span class="avatar">ر</span><div class="grow"><b>آقای رضایی</b><div class="mute">${c.car?'پژو ۲۰۶ سفید':'موتور هوندا'}</div></div>${c.car?'<span class="plate" aria-label="پلاک خودرو"><i></i><span class="num"><bdi>۲۴</bdi><bdi>ب</bdi><bdi>۵۷۱</bdi></span><span>۱۱</span></span>':'<span class="plate" aria-label="پلاک موتور"><i></i><span>۱۲۳ · ۴۵۶۷۸</span></span>'}</div>
   <div class="row" style="gap:8px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:16px"><span class="round">${icon('phone',19)}</span><span class="round">${icon('chat',19)}</span><span class="mute">تماس یا پیام به پیک</span></div>
   <ol class="thread" aria-live="polite">
@@ -438,8 +390,7 @@ door:s=>{const c=calc(s),late=lateShop(c.list),list=c.list.filter(h=>!(s.delay==
  const all=list.every(h=>s.check[h.id]);
  return `${bar('تحویل بگیر')}
  <div class="body">
-  <div class="hero ring"><div class="bell">${icon('bell',38)}</div><h2>${toFa(list.length)} بسته، ${c.second?'زنگ اول':'یک زنگ'}</h2><p>پلمب هر بسته را ببین.</p></div>
-  ${c.second?`<div class="warnbox" style="margin:12px 0 0">${c.second.name} با پیک دوم می‌رسد.</div>`:''}
+  <div class="hero ring"><div class="bell">${icon('bell',38)}</div><h2>${toFa(list.length)} بسته، یک زنگ</h2><p>پلمب هر بسته را ببین.</p></div>
   <div style="margin-top:14px">${list.map((h,i)=>`<section class="panel"><div class="row">${tile(h.ic)}<div class="grow"><b>${h.name}</b><div class="mute">پلمب ${toFa(4821+i*37)}</div></div></div>
    <div class="check"><button data-a="check:${h.id}:ok" aria-pressed="${s.check[h.id]==='ok'}">سالم است</button><button class="bad" data-a="check:${h.id}:bad" aria-pressed="${s.check[h.id]==='bad'}">مشکل دارد</button></div>
    ${s.check[h.id]==='bad'?`<div class="note">گزارش با عکس تحویلِ فروشنده بررسی می‌شود. فقط پول همین بسته برمی‌گردد.</div>`:''}</section>`).join('')}</div>
@@ -449,25 +400,10 @@ door:s=>{const c=calc(s),late=lateShop(c.list),list=c.list.filter(h=>!(s.delay==
 done:s=>{const c=calc(s),saved=c.n-1-(s.delay==='split'?1:0);return `${bar('چطور بود؟')}
  <div class="body">
   <p class="mute">هر فروشنده و پیک جدا امتیاز می‌گیرند.</p>
-  ${[...c.list,...(c.second?[c.second]:[])].map(h=>[h.id,h.name,h.ic]).concat([['courier','پیک، آقای رضایی',c.car?'car':'moto']]).map(x=>`<section class="panel row" style="gap:8px">${tile(x[2])}<b class="grow" style="font-size:13.5px">${x[1]}</b><div class="stars">${[1,2,3,4,5].map(n=>`<button class="${(s.rate[x[0]]||0)>=n?'on':''}" data-a="rate:${x[0]}:${n}" aria-label="${toFa(n)} ستاره برای ${x[1]}">★</button>`).join('')}</div></section>`).join('')}
+  ${[...c.list.map(h=>[h.id,h.name,h.ic]),['courier','پیک، آقای رضایی',c.car?'car':'moto']].map(x=>`<section class="panel row" style="gap:8px">${tile(x[2])}<b class="grow" style="font-size:13.5px">${x[1]}</b><div class="stars">${[1,2,3,4,5].map(n=>`<button class="${(s.rate[x[0]]||0)>=n?'on':''}" data-a="rate:${x[0]}:${n}" aria-label="${toFa(n)} ستاره برای ${x[1]}">★</button>`).join('')}</div></section>`).join('')}
   ${saved>0?`<div class="note">امروز ${toFa(saved)} بار کمتر زنگ خانه‌ات خورد.</div>`:''}
  </div>
  <div class="dock"><button class="btn" data-a="reset">تمام</button></div>`},
-
-courier:s=>{const c=calc(s),late=lateShop(c.list);
- const stops=c.list.filter(h=>!(s.delay==='split'&&late&&h.id===late.id));
- const waited=h=>({cake:2,flower:4}[h.id]||0)+(s.delay==='wait'&&late&&h.id===late.id?15:0);
- const total=PAY.base+PAY.stop*(stops.length-1)+stops.reduce((a,h)=>a+waited(h)*PAY.wait,0)+(c.car?PAY.car:0);
- return `${bar('اپ پیک: دستمزد این سفر')}
- <div class="body">
-  <div class="panel" style="text-align:center"><span class="mute">دریافتی تو</span><div class="pay">${money(total)}</div><span class="tag">${toFa(stops.length)} توقف، یک تحویل</span></div>
-  <div class="panel">
-   <div class="sum"><span>پایه‌ی سفر و توقف اول</span><span>${money(PAY.base)}</span></div>
-   ${c.car?`<div class="sum"><span>سفر با خودرو</span><span>${money(PAY.car)}</span></div>`:''}
-  </div>
-  <ol class="thread" style="margin-top:14px">${stops.map((h,i)=>`<li class="done"><span class="bead">${icon(h.ic,17)}</span><div class="grow"><b>${h.name}</b>${i?`<div class="sum"><span class="mute">توقف</span><span>${money(PAY.stop)}</span></div>`:'<div class="mute">در پایه حساب شده</div>'}${waited(h)?`<div class="sum"><span class="mute">انتظار ${toFa(waited(h))} دقیقه</span><span>${money(waited(h)*PAY.wait)}</span></div>`:''}</div></li>`).join('')}</ol>
-  <div class="note">هر توقف و هر دقیقه‌ی انتظار جدا حساب می‌شود. عددها نمونه‌اند.</div>
- </div>`},
 
 vendor:s=>{const steps=['آماده‌سازی را شروع کردم','آماده شد','عکس گرفتم و پلمب کردم','تحویل پیک دادم'];return `${bar('پنل قنادی نارنج')}
  <div class="body">
@@ -484,22 +420,19 @@ vendor:s=>{const steps=['آماده‌سازی را شروع کردم','آماد
 };
 
 function delaySheet(s,late){return `<div class="scrim"><div class="sheet" role="dialog" aria-label="تأخیر فروشنده"><h2>${late.name} ۱۵ دقیقه دیر دارد</h2><p class="mute" style="margin-bottom:14px">بقیه‌ی خریدها آماده‌اند. کدام را می‌خواهی؟ هیچ‌کدام هزینه‌ای برای تو ندارد.</p>
- <button class="btn" data-a="delay:wait">صبر می‌کنم، حداکثر تا ${latest({...s,delay:'wait'})}</button><button class="btn ghost" data-a="delay:split">بقیه را بفرست، این جدا بیاید</button></div></div>`}
+ <button class="btn" data-a="delay:wait">صبر می‌کنم، همه با هم</button><button class="btn ghost" data-a="delay:split">بقیه را بفرست، این جدا بیاید</button></div></div>`}
 
 const SCREENS=[
  ['home','ورود','دو مسیر روشن، چون خرید مهمانی و خرید روزمره نیاز متفاوتی دارند.'],
- ['store','داخل فروشگاه','پیشنهاد فروشگاه دوم همان‌جا که کاربر دارد خرید می‌کند.'],
  ['time','ساعت تحویل','اول ساعت، بعد خرید. سیستم از ساعت تحویل به عقب برنامه می‌چیند.'],
- ['shops','انتخاب فروشگاه','نوار حجم پیش از پرداخت می‌گوید موتور کافی است یا خودرو لازم است.'],
- ['cart','سبد و مقایسه','قیمت هر فروشگاه جدا دیده می‌شود و سقف زمان تحویل روشن است.'],
- ['two','وقتی دو پیک لازم است','پیش از پرداخت گفته می‌شود، با یک راه ساده برای برگشتن به یک زنگ.'],
+ ['shops','انتخاب فروشگاه','نوار حجم پیش از پرداخت می‌گوید موتور کافی است یا خودرو لازم است. فروشگاه دور، صادقانه «جدا» علامت دارد.'],
+ ['cart','سبد و مقایسه','تفاوت جدا و یک‌جا در یک نگاه، و هیچ هزینه‌ی پنهانی.'],
  ['onway','سرِ راه','پیشنهاد کوتاه و محدود بعد از سفارش غذا، فقط روی مسیر پیک.'],
- ['track','پیگیری زنده','کنار زمان تخمینی، یک «حداکثر تا» با ضمانت برگشت هزینه‌ی ارسال.'],
+ ['track','پیگیری زنده','هر فروشگاه یک مهره روی نخ است و مقصد آخر زنگ در.'],
  ['delay','تأخیر فروشنده','انتخاب با کاربر است، نه انتظار بی‌خبر.'],
  ['door','تحویل در خانه','هر بسته جدا تأیید می‌شود تا مسئولیت روشن بماند.'],
  ['done','امتیاز','امتیاز فروشنده‌ها و پیک از هم جداست.'],
- ['vendor','پنل فروشنده','فروشنده فقط یک چیز را می‌بیند: کی شروع کند.'],
- ['courier','دستمزد پیک','هر توقف و هر انتظار جدا و ریز به ریز.']
+ ['vendor','پنل فروشنده','فروشنده فقط یک چیز را می‌بیند: کی شروع کند.']
 ];
 
 const app=document.getElementById('app');
@@ -512,7 +445,7 @@ function render(){
   const xs=app.querySelector('.index')?.scrollLeft||0;
   if(view==='board'){
     const d={...fresh()}, trackState={...d,step:2,delay:'wait'}, doorState={...d,check:{cake:'ok',fruit:'ok'}};
-    const st={two:{...d,cart:{...d.cart,'far.baq':1}},track:trackState,door:doorState,onway:{...d,mode:'onway',extra:{cake:true}},done:{...d,rate:{cake:5,courier:4}}};
+    const st={track:trackState,door:doorState,onway:{...d,mode:'onway',extra:{cake:true}},done:{...d,rate:{cake:5,courier:4}}};
     app.innerHTML=`<div class="board">${SCREENS.map(x=>`<figure><h2>${x[1]}</h2><figcaption>${x[2]}</figcaption><div class="phone" inert><div class="screen">${V[x[0]](st[x[0]]||d)}</div></div></figure>`).join('')}</div>`;
     shown='';return;
   }
@@ -540,17 +473,14 @@ document.addEventListener('click',e=>{
   const [a,x,y]=b.dataset.a.split(':');
   if(a==='go'){S.screen=x;if(x==='home'||x==='time'){S.mode='party'}}
   else if(a==='jump'){
-    S.screen=x;S.mode=x==='onway'?'onway':x==='store'?'now':'party';
-    if(x==='two')S.cart['far.baq']=1; else delete S.cart['far.baq'];
+    S.screen=x;S.mode=x==='onway'?'onway':'party';
     if(x==='track'){S.step=0;S.delay=null}
   }
   else if(a==='onway'){S.mode='onway';S.screen='onway';S.extra={}}
   else if(a==='occ')S.occ=x;
   else if(a==='time')S.time=+x;
-  else if(a==='store'){S.mode='now';S.screen='store'}
-  else if(a==='drop'){delete S.cart['far.baq'];delete S.quick['far.baq']}
-  else if(a==='add'){const k=S.mode==='now'?S.quick:S.cart;k[x]=Math.min(5,(k[x]||0)+1)}
-  else if(a==='sub'){const k=S.mode==='now'?S.quick:S.cart;if(--k[x]<1)delete k[x]}
+  else if(a==='add')S.cart[x]=Math.min(5,(S.cart[x]||0)+1);
+  else if(a==='sub'){if(--S.cart[x]<1)delete S.cart[x]}
   else if(a==='extra')S.extra[x]=!S.extra[x];
   else if(a==='order'){S.screen='track';S.step=0;S.delay=null;S.check={};S.rate={}}
   else if(a==='delay'){S.delay=x;if(S.screen==='delay'){S.screen='track';S.step=2}}

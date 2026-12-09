@@ -6,7 +6,7 @@
 <title>یک‌زنگ | نمونه‌ی تعاملی</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--green:#21aa58;--green-d:#8a3b24;--ink:#2b2f3c;--red:#e0262e;--paper:#fff;--soft:#f3f5f7;--tint:#e8f7ee;--line:#e7e9ed;--mute:#6a6f7e}
+:root{--green:#21aa58;--green-d:#157a3e;--ink:#2b2f3c;--red:#e0262e;--paper:#fff;--soft:#f3f5f7;--tint:#e8f7ee;--line:#e7e9ed;--mute:#6a6f7e}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:IRANSansX,Vazirmatn,Tahoma,sans-serif;background:#eceef1;color:var(--ink);line-height:1.8}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -52,7 +52,7 @@ h3{font-size:15px;font-weight:900;margin:20px 0 8px}
 .panel{background:#fff;border-radius:22px;padding:14px 16px;border:1px solid var(--line);margin-bottom:10px}
 .ic{width:42px;height:42px;border-radius:14px;background:var(--soft);color:var(--green);display:grid;place-items:center;flex:none}
 
-.hero{background:linear-gradient(160deg,#b5472f,#8a3b24);color:#fff;border-radius:12px;padding:22px 20px 20px;text-align:center}
+.hero{background:linear-gradient(160deg,#00c76c,#16934b);color:#fff;border-radius:12px;padding:22px 20px 20px;text-align:center}
 .hero h2{font-size:24px;font-weight:900;line-height:1.6}
 .hero p{font-size:13.5px;opacity:.85}
 .bell{width:76px;height:76px;border-radius:50%;background:#fff;color:var(--green-d);display:grid;place-items:center;margin:0 auto 12px;box-shadow:0 0 0 10px rgba(255,255,255,.22),0 0 0 22px rgba(255,255,255,.1)}
@@ -73,7 +73,7 @@ h3{font-size:15px;font-weight:900;margin:20px 0 8px}
 .qty button{width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--green);font-size:20px;font-weight:700;line-height:1}
 .qty span{min-width:20px;text-align:center;font-weight:700}
 .tag{font-size:11.5px;font-weight:700;border-radius:99px;padding:0 10px;background:var(--soft);color:var(--green);white-space:nowrap}
-.tag.ok{background:#f6e7e1;color:var(--ok)}
+.tag.ok{background:#e2f2ea;color:var(--ok)}
 .tag.warn{background:#fbe6df;color:#9c3311}
 .meter{height:10px;border-radius:99px;background:var(--soft);overflow:hidden;margin:4px 0}
 .meter i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .35s}
@@ -132,7 +132,7 @@ h3{font-size:15px;font-weight:900;margin:20px 0 8px}
   .stage .phone{width:100%;border:0;border-radius:0;flex:1;height:auto;min-height:0}
 }
 
-/* ---- Brand-neutral language: Material-like surfaces, 8px buttons, venture-coloured tiles ---- */
+/* ---- Snapp language: Material-like surfaces, 8px buttons, venture-coloured tiles ---- */
 .btn{border-radius:8px;min-height:48px}
 .btn:disabled{background:#c9ced6}
 .btn.ghost{background:#fff;border:1px solid var(--green);color:var(--green-d)}
@@ -182,7 +182,7 @@ h3{font-size:15px;font-weight:900;margin:20px 0 8px}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line);font-size:13px}
 .tabs span{display:flex;gap:6px;align-items:center;justify-content:center;padding:10px 0 8px;color:var(--mute);border-bottom:2px solid transparent}
 .tabs span:first-child{color:var(--ink);font-weight:700;border-color:var(--ink)}
-.banner{display:flex;width:100%;align-items:center;gap:12px;text-align:start;color:#fff;border-radius:10px;padding:12px 14px;background:linear-gradient(115deg,#b5472f,#8a3b24)}
+.banner{display:flex;width:100%;align-items:center;gap:12px;text-align:start;color:#fff;border-radius:10px;padding:12px 14px;background:linear-gradient(115deg,#00c76c,#16934b)}
 .banner b{display:block;font-size:15px}
 .banner small{display:block;font-size:12px;line-height:1.7}
 .banner em{font-style:normal;background:#fff;color:var(--ink);border-radius:99px;padding:3px 14px;font-size:12px;font-weight:700;white-space:nowrap}
@@ -310,7 +310,7 @@ const latest=s=>s.mode==='onway'?toFa((s.delay==='wait'?55:40)+GRACE)+' دقیق
 const bar=(title,back)=>`<div class="bar">${back?`<button class="icbtn" data-a="go:${back}" aria-label="برگشت">${icon('back',20)}</button>`:''}<h1>${title}</h1></div>`;
 
 const V={
-home:s=>`<div class="shead"><span class="logo">یک‌زنگ!</span><div>${icon('card')}${icon('user')}</div></div>
+home:s=>`<div class="shead"><span class="logo">اسنپ!</span><div>${icon('card')}${icon('user')}</div></div>
  <div class="tabs"><span>${icon('home',18)}خانه</span><span>${icon('star',18)}۱۲۰۰ امتیاز</span><span>${icon('ticket',18)}تخفیف‌ها</span></div>
  <div class="body">
   <button class="banner" data-a="go:time">${icon('bell',34)}<span class="grow"><small>از چند جا بخر، یک بار در را باز کن</small><b>یک‌زنگ</b></span><em>مهمونی دارم</em></button>
@@ -321,7 +321,7 @@ home:s=>`<div class="shead"><span class="logo">یک‌زنگ!</span><div>${icon(
   </div>
   <button class="banner tall" data-a="onway"><span class="grow"><small>غذا سفارش دادی؟</small><b>سرِ راهِ پیک، چیز دیگری هم بیاور</b></span><em>امتحان کن</em></button>
  </div>
- <div class="grid4 rides">${[['car','یک‌زنگ!'],['moto','موتور'],['box','باکس'],['van','وانت']].map(x=>`<div><span class="ic">${icon(x[0],24)}</span>${x[1]}</div>`).join('')}</div>`,
+ <div class="grid4 rides">${[['car','اسنپ!'],['moto','موتور'],['box','باکس'],['van','وانت']].map(x=>`<div><span class="ic">${icon(x[0],24)}</span>${x[1]}</div>`).join('')}</div>`,
 
 store:s=>{const h=SHOPS.find(x=>x.id==='food'),c=calc({...s,mode:'now'});return `${bar('فود','home')}
  <div class="cover">${icon('pot',44)}</div>
