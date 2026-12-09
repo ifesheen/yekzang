@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>یک‌زنگ | تحقیق و ایده</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2f3c;--plum:#8a3b24;--coral:#21aa58;--soft:#e8f7ee;--bg:#fff;--line:#e3e6ea;--mute:#646a78}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:IRANSansX,Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.95;font-size:16px}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px}
+header{background:var(--plum);color:#fff;padding:56px 0 44px}
+header h1{font-size:clamp(44px,9vw,76px);font-weight:900;line-height:1.2}
+header p{max-width:36em;font-size:18px}
+header small{display:block;opacity:.8;margin-top:16px}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+nav .wrap{display:flex;gap:18px;overflow-x:auto;white-space:nowrap;padding-block:10px}
+nav a{color:var(--plum);text-decoration:none;font-size:14px;font-weight:500}
+section{padding:44px 0 4px;scroll-margin-top:46px}
+h2{font-size:27px;font-weight:900;color:var(--plum);margin-bottom:12px;line-height:1.5}
+h3{font-size:18px;font-weight:700;margin:22px 0 6px}
+p{margin-bottom:12px}
+ul,ol{padding-inline-start:22px;margin-bottom:12px}
+li{margin-bottom:4px}
+.key{border-inline-start:4px solid var(--coral);background:var(--soft);padding:14px 18px;margin:16px 0;border-radius:6px}
+.scroll{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14.5px;background:#fff}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:start;vertical-align:top}
+th{background:var(--soft);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:12px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{margin-top:0;color:var(--plum)}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:12px;background:var(--coral);color:#fff;border-radius:99px;padding:0 10px;margin-bottom:8px}
+.route{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;counter-reset:s}
+.route li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:14px;flex:1 1 130px}
+.route li::before{content:counter(s,persian) ". ";color:var(--coral);font-weight:900}
+.route li:last-child{background:var(--plum);color:#fff;border-color:var(--plum)}
+.route li:last-child::before{color:#fff}
+.calc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+.calc label{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin-bottom:12px;font-weight:500}
+.calc input{grid-column:1/-1;width:100%;accent-color:var(--plum)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:8px}
+.out div{background:var(--soft);border-radius:12px;padding:12px}
+.out span{display:block;font-size:13px;color:var(--mute)}
+.out b{font-size:23px;font-weight:900}
+#verdict{margin-top:12px;border-radius:12px;padding:12px 16px;font-weight:700;color:#fff;background:#236b45}
+#verdict.no{background:#a93410}
+a{color:var(--plum)}
+.src{font-size:13.5px}
+footer{padding:36px 0 60px;color:var(--mute);font-size:13px}
+@media(max-width:560px){table.pl{min-width:0;width:100%;font-size:12px}table.pl th,table.pl td{padding:8px 5px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>یک‌زنگ</h1>
+<p>از چند فروشگاه خرید کن، یک بار در را باز کن. تحقیق، تحلیل اقتصادی و ایده برای ارسال یک‌جا در یک سوپراپلیکیشن بزرگ.</p>
+<p style="margin-top:18px"><a href="app.html" style="display:inline-block;background:#fff;color:#8a3b24;border-radius:8px;padding:8px 22px;font-weight:700;text-decoration:none">دیدن طراحی صفحه‌ها</a> </p>
+<small>طرح مفهومی مستقل است و ارتباط رسمی با شرکت سوپراپلیکیشن بزرگ ندارد. آذر ۱۴۰۵</small>
+</div></header>
+
+<nav><div class="wrap">
+<a href="#answer">خلاصه</a><a href="#world">نمونه‌های جهانی</a><a href="#iran">ایران</a><a href="#problem">گره‌ها</a><a href="#solution">راه‌حل</a><a href="#money">اقتصاد</a><a href="#ideas">ایده‌ها</a><a href="#next">قدم بعد</a><a href="#sources">منابع</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="answer">
+<h2>خلاصه‌ی جواب</h2>
+<div class="key">
+<p>نسخه‌ی کوچک این قابلیت در دنیا وجود دارد: اوبر ایتس، دوردش، ولت، دلیورو و اینستاکارت اجازه می‌دهند از فروشگاه دوم (و در یک آزمایش، سومی) بدون هزینه‌ی ارسال اضافه خرید کنی.</p>
+<p style="margin:0">در نمونه‌هایی که بررسی کردم، هیچ‌کدام سناریوی تو یعنی پنج یا شش فروشگاه با یک تحویل را حل نکرده‌اند. فرصت طراحی همین‌جاست.</p>
+</div>
+<p>پیشنهاد من این است که قول محصول «یک پیک» نباشد، «یک بار زنگ در» باشد. این‌که پشت صحنه یک موتور برود یا یک خودرو، تصمیم سیستم است. برای خرید روزمره دو یا سه فروشگاه نزدیک به هم ترکیب می‌شوند و برای مهمانی و مناسبت، کاربر ساعت تحویل را انتخاب می‌کند تا فرصت هماهنگی باشد.</p>
+</section>
+
+<section id="world">
+<h2>دنیا چه کرده؟</h2>
+<div class="scroll"><table>
+<tr><th>سرویس</th><th>چند فروشگاه</th><th>فروشگاه دوم کی اضافه می‌شود</th><th>هزینه و تحویل</th></tr>
+<tr><td>اوبر ایتس<br>(از ۲۰۲۳)</td><td>دو</td><td>پیش از پرداخت، با دکمه‌ی «Bundle another store»</td><td>بدون هزینه‌ی ارسال اضافه. نزدیکی لازم به ساعت و تعداد پیک بستگی دارد.</td></tr>
+<tr><td>دوردش<br>DoubleDash</td><td>اصلی + یکی</td><td>در سبد خرید، یا تا ۱۵ تا ۲۰ دقیقه بعد از پرداخت</td><td>ارسال دوم رایگان، کارمزد خدمات دارد. معمولاً یک پیک می‌آورد ولی تضمین نیست.</td></tr>
+<tr><td>ولت<br>Double Order</td><td>دو</td><td>تا ۱۰ دقیقه بعد از ثبت سفارش (نسخه‌ی آزمایشی ۲۰۲۴)</td><td>یک هزینه‌ی ارسال، بدون حداقل خرید.</td></tr>
+<tr><td>دلیورو<br>Bundles</td><td>تا سه</td><td>در یک سبد (آزمایشی در بریتانیا و ایرلند، ۲۰۲۶)</td><td>بدون هزینه‌ی ارسال اضافه. فقط سوپر و خرده‌فروشی.</td></tr>
+<tr><td>اینستاکارت<br>ExtraCart</td><td>دو</td><td>تا ۳۰ دقیقه بعد</td><td>ارسال دوم رایگان، بدون حداقل خرید.</td></tr>
+</table></div>
+<h3>سه درسی که از آن‌ها می‌گیرم</h3>
+<ul>
+<li>همه سقف را پایین گرفته‌اند، چون هر توقف اضافه زمان و ریسک می‌آورد.</li>
+<li>فروشگاه دوم باید نزدیک اولی یا سر راه پیک باشد.</li>
+<li>دوردش صریح می‌گوید گاهی دو پیک می‌آید. قولی که نشود نگه داشت، نباید داده شود.</li>
+</ul>
+<p>یک پژوهش دانشگاه UC Davis هم نشان می‌دهد وقتی پیک بتواند سفارش چند رستوران را در یک مسیر جمع کند، مسافت طی‌شده حدود ۲۸ درصد کمتر می‌شود، بدون تأخیر بیشتر (در مقایسه با ترکیب سفارش‌های یک رستوران). این عدد از شبیه‌سازی است.</p>
+</section>
+
+<section id="iran">
+<h2>وضعیت سوپراپلیکیشن‌ها و ایران</h2>
+<ul>
+<li>سرویس غذا همین حالا رستوران، سوپرمارکت، شیرینی، میوه، گل و دسته‌های دیگر را دارد. مواد اولیه‌ی این قابلیت موجود است.</li>
+<li>ارسال دو حالت دارد: «پیک مجموعه» (پیک خود فروشنده) و «اکسپرس» (پیک سرویس غذا، با شعاع حدود ۳٫۵ کیلومتر). فقط سفارش‌های اکسپرس را می‌شود ترکیب کرد.</li>
+<li>سرویس بسته «ارسال اشتراکی» دارد، یعنی پیک چند سفارش با مبدأ نزدیک را هم‌زمان می‌پذیرد. این می‌تواند پایه‌ی فنی خوبی باشد.</li>
+<li>در جست‌وجوهایم قابلیتی که سفارش چند فروشگاه را برای یک مشتری یکی کند پیدا نکردم. پیش از ارائه، خودت هم در اپ چک کن.</li>
+</ul>
+<div class="key"><p style="margin:0"><b>مراقب دارو باش.</b> سازمان غذا و دارو در خرداد ۱۴۰۵ اعلام کرده به هیچ پلتفرم عمومی مجوز فروش دارو نداده است. هیئت مقررات‌زدایی نظر مخالف دارد و موضوع هنوز محل اختلاف است. در طرح، از داروخانه فقط اقلام بهداشتی و مکمل مجاز را بیاور و داروی نسخه‌ای را تا بررسی حقوقی کنار بگذار.</p></div>
+</section>
+
+<section id="problem">
+<h2>چرا شش پیک را نمی‌شود ساده یکی کرد؟</h2>
+<div class="grid">
+<div class="card"><h3>زمان آماده‌شدن</h3><p>غذا نیم ساعت طول می‌کشد و میوه ده دقیقه. بدون هماهنگی، پیک جلوی در مغازه‌ها معطل می‌ماند.</p></div>
+<div class="card"><h3>دما و آسیب</h3><p>کباب گرم، بستنی، کیک خامه‌ای و گل در یک جعبه کنار هم دوام نمی‌آورند.</p></div>
+<div class="card"><h3>ظرفیت موتور</h3><p>جعبه‌ی پیک برای دسته‌گل، کیک و چند کیلو میوه با هم کافی نیست.</p></div>
+<div class="card"><h3>پراکندگی فروشگاه‌ها</h3><p>اگر فروشگاه‌ها دور از هم باشند، یک پیک زنجیره‌ای از شش پیک جدا هم گران‌تر یا کندتر می‌شود.</p></div>
+<div class="card"><h3>مسئولیت</h3><p>کیک له شده یا غذا سرد رسیده. تقصیر قنادی است، رستوران یا پیک؟</p></div>
+<div class="card"><h3>لغو یک قلم</h3><p>اگر گل‌فروشی سفارش را رد کند، بقیه می‌رود یا می‌ماند؟ هزینه‌ی ارسال چه می‌شود؟</p></div>
+</div>
+</section>
+
+<section id="solution">
+<h2>ساختار پیشنهادی</h2>
+<p>سیستم هنگام ساختن سبد، یکی از این سه حالت را نشان می‌دهد و اگر هیچ‌کدام شدنی نبود، صادقانه می‌گوید «این سفارش در دو نوبت می‌رسد».</p>
+<div class="grid">
+<div class="card"><span class="tag">همین الان</span><h3>زنجیره</h3><p>دو یا سه فروشگاه نزدیک به هم، یک پیک اکسپرس، برداشت پشت سر هم.</p></div>
+<div class="card"><span class="tag">ساعت انتخابی</span><h3>قرار تحویل</h3><p>تا پنج یا شش فروشگاه. کاربر می‌گوید «ساعت ۷ عصر»، سیستم از آن ساعت به عقب برمی‌گردد و به هر فروشنده می‌گوید کی شروع کند. اگر حجم زیاد بود خودرو می‌رود.</p></div>
+<div class="card"><span class="tag">آینده</span><h3>ایستگاه محله</h3><p>یک سوپرمارکت میزبان بسته‌ها را نگه می‌دارد و پیک آخر همه را می‌برد. هر بسته هنوز باید تا ایستگاه حمل شود، پس فقط در محله‌ی پرسفارش می‌ارزد.</p></div>
+</div>
+<h3>ترتیب برداشت: آسیب‌پذیرها آخر</h3>
+<ol class="route">
+<li>داروخانه (بهداشتی)</li><li>سوپرمارکت</li><li>شیرینی</li><li>میوه</li><li>گل</li><li>غذای گرم</li><li>یک زنگ در</li>
+</ol>
+<h3>قانون‌های بازی</h3>
+<ul>
+<li>جعبه‌ی دوبخشی گرم و سرد، و پلمب هر بسته با عکس هنگام تحویل از فروشنده. با این کار معلوم می‌شود آسیب کجا رخ داده است.</li>
+<li>تأخیر یک فروشنده از امتیاز بقیه کم نمی‌کند.</li>
+<li>اگر قلمی لغو شد، مبلغش برمی‌گردد و هزینه‌ی ارسال هیچ‌وقت از عدد اعلام‌شده بیشتر نمی‌شود.</li>
+<li>اگر یک فروشنده دیر کرد، کاربر انتخاب می‌کند: «صبر می‌کنم» یا «بقیه را بفرست». ارسال دوم را مقصر تأخیر می‌پردازد.</li>
+<li>سبد، حجم را هم حساب می‌کند و پیش از پرداخت می‌گوید موتور کافی است یا خودرو لازم است.</li>
+<li>دکمه‌ی «از یک جای دیگر هم» داخل صفحه‌ی فروشگاه و سبد است، نه فقط در صفحه‌ی اصلی.</li>
+<li>کنار زمان تخمینی یک سقف قطعی هست: «حداکثر تا ساعت …». اگر رد شد، هزینه‌ی ارسال برمی‌گردد.</li>
+<li>اگر دو پیک لازم است، سبد پیش از پرداخت می‌گوید.</li>
+<li>دستمزد پیک برای هر توقف و هر دقیقه‌ی انتظار جدا حساب و نشان داده می‌شود.</li>
+</ul>
+</section>
+
+<section id="money">
+<h2>آیا برای همه به‌صرفه است؟</h2>
+<p>فرمول قیمت پیشنهادی: فروشگاه اول ۶۰ هزار تومان (یک ارسال معمولی)، هر فروشگاه بعدی ۳۰ هزار تومان، و اگر خودرو لازم باشد ۴۵ هزار تومان. بدون خودرو، مشتری برای دو فروشگاه ۲۵ درصد و برای شش فروشگاه حدود ۴۲ درصد کمتر از ارسال‌های جدا می‌پردازد.</p>
+<p>فروشگاه دوم فقط در خرید لحظه‌ای (فوری و «سرِ راه») و با سبد دست‌کم ۴۰۰ هزار تومان رایگان است. در «مهمونی» کاربر از قبل قصد خرید داشته، پس هزینه‌ی واقعی توقف را می‌دهد.</p>
+<div class="calc">
+<label for="n"><span>تعداد فروشگاه</span><b id="nv"></b><input id="n" type="range" min="2" max="6" value="3"></label>
+<label for="t"><span>فاصله‌ی بین دو فروشگاه (دقیقه)</span><b id="tv"></b><input id="t" type="range" min="1" max="12" value="4"></label>
+<label for="w"><span>معطلی در هر فروشگاه (دقیقه)</span><b id="wv"></b><input id="w" type="range" min="2" max="12" value="4"></label>
+<div class="out" aria-live="polite">
+<div><span>کار پیک، ارسال‌های جدا</span><b id="sep"></b></div>
+<div><span>کار پیک، یک‌جا</span><b id="one"></b></div>
+<div><span>صرفه‌جویی مشتری در هزینه‌ی ارسال</span><b id="save"></b></div>
+<div><span>اولین بسته چقدر در جعبه می‌ماند</span><b id="box"></b></div>
+</div>
+<div id="verdict" role="status"></div>
+</div>
+<p style="margin-top:12px;font-size:14px;color:var(--mute)">این عددها فرضی‌اند و داده‌ی سوپراپلیکیشن بزرگ نیستند: ۷ دقیقه تا فروشگاه اول، ۱۰ دقیقه تا مقصد، ۳ دقیقه تحویل. هزینه فقط بر اساس دقیقه‌ی کار پیک حساب شده و خودرو، ظرفیت و دما در آن نیست.</p>
+<div class="key"><p style="margin:0">نتیجه‌ی مهم: ماشین‌حساب می‌گوید هر فروشگاه اضافه تا حدود ۱۲ دقیقه کار (راه و معطلی) خرج خودش را درمی‌آورد. حساب دستمزد سخت‌گیرتر است: اگر معطلی هر فروشگاه به ۶ دقیقه برسد، سود تقریباً صفر می‌شود. پس قلب محصول <b>هماهنگی زمان و انتخاب فروشگاه نزدیک</b> است.</p></div>
+<h3>سود و زیان ارسال، هزار تومان</h3>
+<div class="scroll"><table class="pl">
+<tr><th>سفارش</th><th>مشتری می‌دهد</th><th>پیک می‌گیرد</th><th>مانده</th><th>مانده با قیمت قبلی</th></tr>
+<tr><td>دو فروشگاه، موتور</td><td>۹۰</td><td>۸۰</td><td>۶+</td><td>۲۳−</td></tr>
+<tr><td>سه فروشگاه، موتور</td><td>۱۲۰</td><td>۱۰۴</td><td>۱۰+</td><td>۲۷−</td></tr>
+<tr><td>چهار فروشگاه، خودرو</td><td>۱۹۵</td><td>۱۶۸</td><td>۱۷+</td><td>۲۸−</td></tr>
+<tr><td>شش فروشگاه، خودرو</td><td>۲۵۵</td><td>۲۱۶</td><td>۲۶+</td><td>۳۷−</td></tr>
+</table></div>
+<p style="font-size:14px;color:var(--mute)">فرض‌ها: دستمزد پیک ۵۰ هزار برای سفر، ۱۸ برای هر توقف بعدی، ۱٫۵ برای هر دقیقه انتظار و ۴۰ برای خودرو؛ ۴ دقیقه انتظار در هر فروشگاه؛ از هر ۲۰ سفارش یکی دیر می‌رسد و هزینه‌ی ارسالش برمی‌گردد. «مانده» فقط ارسال است و کارمزد فروش و خرج‌های دیگر در آن نیست.</p>
+<div class="key"><p style="margin:0">فروشگاه دومِ رایگان حدود ۲۳ هزار تومان زیان ارسال دارد. اگر مشتری آن خرید را در هر حال جدا انجام می‌داد، این پول از دست رفته است. با کارمزد فرضی ۱۲ درصد، حداقل خرید ۴۰۰ هزار تومان یعنی این پیشنهاد وقتی سربه‌سر می‌شود که <b>حدود نصفِ خریدهای دوم واقعاً تازه باشند</b>. با حداقل ۲۵۰ هزار تومانِ قبلی باید حدود ۸۰ درصدشان تازه می‌بودند. این اولین عددی است که باید آزمایش شود.</p></div>
+<h3>هر طرف چه به دست می‌آورد؟</h3>
+<div class="scroll"><table>
+<tr><th></th><th>سود</th><th>ریسک</th><th>محافظت در طرح</th></tr>
+<tr><td><b>خریدار</b></td><td>هزینه‌ی کمتر، یک بار زنگ، یک پرداخت و یک صفحه‌ی پیگیری</td><td>دیرترین فروشنده زمان را تعیین می‌کند</td><td>ساعت تحویل پیش از پرداخت، گزینه‌ی «بقیه را بفرست»</td></tr>
+<tr><td><b>فروشنده</b></td><td>سفارش بیشتر، پیک سر وقت، دیده‌شدن کنار سفارش‌های دیگر</td><td>تقصیر دیگران گردن او بیفتد</td><td>بدون کمیسیون اضافه، پلمب و عکس، امتیاز جدا</td></tr>
+<tr><td><b>پیک</b></td><td>مسیر خالی کمتر، دستمزد بیشتر در هر سفر</td><td>معطلی بدون پول</td><td>دستمزد توقف و انتظار، درآمد ساعتی کمتر از قبل نشود</td></tr>
+<tr><td><b>سوپراپلیکیشن بزرگ</b></td><td>سبد بزرگ‌تر، پیک کمتر در ساعت اوج، مزیت واقعی سوپراپ</td><td>شکایت و هزینه‌ی هماهنگی</td><td>شروع محدود در یک محله</td></tr>
+</table></div>
+</section>
+
+<section id="ideas">
+<h2>ایده‌ها</h2>
+<div class="grid">
+<div class="card"><span class="tag">شروع</span><h3>سرِ راه</h3><p>بعد از سفارش غذا، تا ۱۰ دقیقه: «پیک تو از کنار این قنادی رد می‌شود. چیزی لازم داری؟»</p></div>
+<div class="card"><span class="tag">ستاره‌ی طرح</span><h3>مهمونی</h3><p>«مهمونا ساعت ۸ می‌رسن.» کاربر میوه، شیرینی، گل و شام را انتخاب می‌کند و همه ساعت ۷ با هم می‌رسند.</p></div>
+<div class="card"><span class="tag">مناسبت</span><h3>سبد آماده</h3><p>شب یلدا، تولد، عیدی. سبدهای پیشنهادی از فروشنده‌های همان محله، قابل ویرایش.</p></div>
+<div class="card"><span class="tag">هدیه</span><h3>برای عزیزت</h3><p>گل، کیک و کارت دست‌نویس از دو فروشگاه، در یک تحویل به خانه‌ی مادر.</p></div>
+<div class="card"><span class="tag">همسایه</span><h3>با هم بفرست</h3><p>اهالی یک ساختمان در یک بازه سفارش می‌دهند و ارسال را تقسیم می‌کنند. پیچیده‌تر است و بعداً.</p></div>
+<div class="card"><span class="tag">پیگیری</span><h3>تایم‌لاین زنده</h3><p>هر فروشگاه یک مهره روی خط است: آماده می‌شود، برداشته شد، در راه. کاربر می‌داند چه چیزی دیر کرده.</p></div>
+</div>
+</section>
+
+<section id="next">
+<h2>مسیر پیشنهادی</h2>
+<ol>
+<li><b>پیش از طراحی:</b> با ۸ تا ۱۰ نفر حرف بزن. حدس من این است که سفارش دوتایی پرتکرار است و شش‌تایی بیشتر مال مهمانی و مناسبت، ولی این هنوز ثابت نشده.</li>
+<li><b>نسخه‌ی اول:</b> «سرِ راه»، دو فروشگاه، فقط پیک اکسپرس، در یک محله‌ی پرفروشگاه.</li>
+<li><b>نسخه‌ی دوم:</b> «مهمونی» با ساعت تحویل، تا پنج فروشگاه.</li>
+<li><b>بعدتر:</b> ایستگاه محله، فقط اگر حجم سفارش توجیهش کرد.</li>
+</ol>
+<h3>سنجه‌ها</h3>
+<ul>
+<li>چند درصد سفارش‌های واجد شرایط ترکیب می‌شوند.</li>
+<li>دقیقه‌ی کار پیک به ازای هر بسته.</li>
+<li>تحویل در بازه‌ی قول‌داده‌شده.</li>
+<li>خط قرمز: امتیاز غذا و شکایت آسیب‌دیدگی بدتر نشود.</li>
+</ul>
+<h3>صفحه‌هایی که باید طراحی شوند</h3>
+<p>سبد چندفروشگاهی، پیشنهاد فروشگاه سر راه، انتخاب ساعت، مقایسه‌ی «یک‌جا یا جدا»، پیگیری زنده، تحویل با چک‌لیست بسته‌ها و پنل فروشنده با شمارش معکوس شروع آماده‌سازی.</p>
+</section>
+
+<section id="sources">
+<h2>منابع</h2>
+<ul class="src">
+<li><a href="https://www.cnbc.com/2023/10/11/uber-eats-now-lets-you-order-from-two-stores-at-the-same-time.html">اوبر ایتس، گزارش CNBC</a></li>
+<li><a href="https://help.doordash.com/es-us/consumers/article/doubledash">راهنمای DoubleDash در دوردش</a></li>
+<li><a href="https://press.wolt.com/en-WW/236927-double-order-double-the-convenience-zero-extra-delivery-cost/">خبر رسمی ولت</a></li>
+<li><a href="https://www.grocerygazette.co.uk/2026/05/15/deliveroo-rolls-out-multi-store-grocery-ordering-in-major-app-update/">دلیورو، Grocery Gazette</a></li>
+<li><a href="https://chainstoreage.com/new-instacart-option-lets-shoppers-add-second-store-delivery-order">اینستاکارت، Chain Store Age</a></li>
+<li><a href="https://ideas.repec.org/p/cdl/itsdav/qt89c461pv.html">پژوهش UC Davis درباره‌ی ترکیب سفارش‌ها</a></li>
+<li><a href="#note">محدوده‌ی ارسال، آکادمی همکاران سرویس غذا</a></li>
+<li><a href="#note">ارسال اشتراکی سرویس بسته</a></li>
+<li><a href="https://www.daroovasalamat.ir/news/64164/%D9%81%D8%B1%D9%88%D8%B4-%D8%A2%D9%86%D9%84%D8%A7%DB%8C%D9%86-%D8%AF%D8%A7%D8%B1%D9%88-%D9%85%DA%A9%D9%85%D9%84-%D9%85%D9%85%D9%86%D9%88%D8%B9%DB%8C%D8%AA-%D9%87%D8%A7-%D9%87%D8%B4%D8%AF%D8%A7%D8%B1%D9%87%D8%A7%DB%8C-%D8%B3%D8%A7%D8%B2%D9%85%D8%A7%D9%86-%D8%BA%D8%B0%D8%A7">موضع سازمان غذا و دارو</a></li>
+<li><a href="https://digiato.com/iran-technology-news/online-pharmacy-platforms-legal-iran-regulation">نظر هیئت مقررات‌زدایی، دیجیاتو</a></li>
+</ul>
+</section>
+</main>
+<footer class="wrap">شرایط سرویس‌های خارجی ممکن است از تاریخ انتشار منابع تغییر کرده باشد.</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const fa=n=>Math.round(n).toLocaleString('fa-IR');
+function run(){
+  const n=+$('n').value,t=+$('t').value,w=+$('w').value;
+  const sep=n*(20+w), one=20+n*w+t*(n-1), price=1+.5*(n-1), covered=24*price;
+  $('nv').textContent=fa(n);$('tv').textContent=fa(t);$('wv').textContent=fa(w);
+  $('sep').textContent=fa(sep)+' دقیقه';
+  $('one').textContent=fa(one)+' دقیقه';
+  $('save').textContent=fa((1-price/n)*100)+'٪';
+  $('box').textContent=fa((n-1)*(t+w)+10)+' دقیقه';
+  const ok=one<=covered;
+  $('verdict').className=ok?'':'no';
+  $('verdict').textContent=ok?'به‌صرفه: هزینه‌ی دریافتی کار پیک را پوشش می‌دهد.':'ضررده با این قیمت: سیستم نباید این ترکیب را پیشنهاد کند، یا باید زمان‌بندی‌اش را عوض کند.';
+}
+['n','t','w'].forEach(i=>$(i).addEventListener('input',run));run();
+</script>
+</body>
+</html>
